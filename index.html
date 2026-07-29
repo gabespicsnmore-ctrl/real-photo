@@ -423,6 +423,9 @@
   .smugmug-title em { font-style: italic; color: var(--accent); }
 
   .smugmug-add-btn {
+    display: none;
+  }
+  .admin-mode .smugmug-add-btn {
     background: none;
     border: 1px solid var(--accent);
     color: var(--accent);
@@ -1042,6 +1045,13 @@
     document.getElementById('galleryUrl').value = '';
     toggleGalleryForm();
     updateEmptyState();
+
+  // Admin mode — only activated via secret URL param
+  const ADMIN_KEY = '3L6v2qP_5IAw0IHXGrA9KUl5-5e1LaEz';
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('admin') === ADMIN_KEY) {
+    document.body.classList.add('admin-mode');
+  }
   }
 
   function renderGallery(gallery) {
@@ -1068,9 +1078,23 @@
     const card = document.querySelector(`.gallery-card[data-id="${id}"]`);
     if (card) card.remove();
     updateEmptyState();
+
+  // Admin mode — only activated via secret URL param
+  const ADMIN_KEY = '3L6v2qP_5IAw0IHXGrA9KUl5-5e1LaEz';
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('admin') === ADMIN_KEY) {
+    document.body.classList.add('admin-mode');
+  }
   }
 
   updateEmptyState();
+
+  // Admin mode — only activated via secret URL param
+  const ADMIN_KEY = '3L6v2qP_5IAw0IHXGrA9KUl5-5e1LaEz';
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('admin') === ADMIN_KEY) {
+    document.body.classList.add('admin-mode');
+  }
 
 
 </script>
